@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import type { ComponentType } from "react";
 
 export interface YaCommand {
   key: string;
   title: string;
-  component: ReactNode;
+  component: ComponentType<{ commandKey: string }> | null;
 }

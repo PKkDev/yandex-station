@@ -10,20 +10,20 @@ function App() {
 
   // prettier-ignore
   const commands: YaCommand[] = [
-    { title: "Устройства", key: "devices", component: null },
-    { title: "Повтори", key: "say", component: <ArgumentCommand key="say" commandKey="say"/> },
-    { title: "Команда", key: "cmd", component: <ArgumentCommand key="cmd" commandKey="cmd"/> },
-    { title: "Громкость", key: "volume", component: null },
-    { title: "Запуск", key: "play", component: <SimpleCommand key="play" commandKey="play" /> },
-    { title: "Стоп", key: "stop", component: <SimpleCommand key="stop" commandKey="stop" /> },
-    { title: "Дальше", key: "next", component: <SimpleCommand key="next" commandKey="next" /> },
-    { title: "Назад", key: "prev", component: <SimpleCommand key="prev" commandKey="prev" /> },
-    { title: "Статус", key: "status", component: null },
+    { title: "Устройства", key: "devices", component: SimpleCommand },
+    { title: "Повтори", key: "say", component: ArgumentCommand },
+    { title: "Команда", key: "cmd", component: ArgumentCommand },
+    { title: "Громкость", key: "volume", component: SimpleCommand },
+    { title: "Запуск", key: "play", component: SimpleCommand },
+    { title: "Стоп", key: "stop", component: SimpleCommand },
+    { title: "Дальше", key: "next", component: SimpleCommand },
+    { title: "Назад", key: "prev", component: SimpleCommand },
+    { title: "Статус", key: "status", component: SimpleCommand },
   ];
 
   const [commandKey, setCommandKey] = useState<string | undefined>("say");
 
-  const viewComponent = commands.find((x) => x.key == commandKey)?.component;
+  const ViewComponent = commands.find((x) => x.key == commandKey)?.component;
 
   function onSetCommandKey(key: string): void {
     setCommandKey(key);
@@ -42,7 +42,9 @@ function App() {
         ))}
       </select>
 
-      {!!commandKey && viewComponent}
+      {!!commandKey && !!ViewComponent && (
+        <ViewComponent key={commandKey} commandKey={commandKey} />
+      )}
     </>
   );
 }
