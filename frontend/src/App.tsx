@@ -1,6 +1,5 @@
-import "./App.css";
-
 import { useState } from "react";
+import styles from "./App.module.scss";
 import ArgumentCommand from "./components/argument-command";
 import SimpleCommand from "./components/simple-command";
 import type { YaCommand } from "./models/ya-command";
@@ -30,22 +29,31 @@ function App() {
   }
 
   return (
-    <>
-      <select
-        value={commandKey}
-        onChange={(event) => onSetCommandKey(event.currentTarget.value)}
-      >
-        {commands.map((command) => (
-          <option value={command.key} key={command.key}>
-            {command.title}
-          </option>
-        ))}
-      </select>
+    <main className={styles.page}>
+      <div className={styles.panel}>
+        <label className={styles.label} htmlFor="station-command">
+          Команда станции
+        </label>
+        <div className={styles.selectField}>
+          <select
+            id="station-command"
+            className={styles.select}
+            value={commandKey}
+            onChange={(event) => onSetCommandKey(event.currentTarget.value)}
+          >
+            {commands.map((command) => (
+              <option value={command.key} key={command.key}>
+                {command.title}
+              </option>
+            ))}
+          </select>
+        </div>
 
-      {!!commandKey && !!ViewComponent && (
-        <ViewComponent key={commandKey} commandKey={commandKey} />
-      )}
-    </>
+        {!!commandKey && !!ViewComponent && (
+          <ViewComponent key={commandKey} commandKey={commandKey} />
+        )}
+      </div>
+    </main>
   );
 }
 
