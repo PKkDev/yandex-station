@@ -29,7 +29,7 @@ public class TestController {
 
     @PostMapping("/send")
     public ResponseEntity<Object> send(
-            @RequestBody() SendCommandRequest request) {
+            @RequestBody() SendCommandRequest request) throws Exception {
         return ResponseEntity.ok(glagolService.processCommand(request));
     }
 

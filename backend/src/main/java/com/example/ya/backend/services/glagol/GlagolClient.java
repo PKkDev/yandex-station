@@ -33,8 +33,11 @@ public final class GlagolClient implements AutoCloseable {
     private final HttpClient http;
     private final WebSocket socket;
 
-    public GlagolClient(URI endpoint, String conversationToken, String stationCertificate,
-                        Consumer<String> onMessage) throws Exception {
+    public GlagolClient(
+            URI endpoint,
+            String conversationToken,
+            String stationCertificate,
+            Consumer<String> onMessage) throws Exception {
         if (!"wss".equalsIgnoreCase(endpoint.getScheme())) {
             throw new IllegalArgumentException("Адрес Глагола должен начинаться с wss://");
         }
