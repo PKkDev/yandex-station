@@ -1,4 +1,4 @@
-package com.example.ya.backend;
+package com.example.ya.backend.controllers;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

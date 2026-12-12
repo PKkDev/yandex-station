@@ -1,4 +1,4 @@
-package com.example.ya.backend;
+package com.example.ya.backend.components;
 
 import java.io.IOException;
 
