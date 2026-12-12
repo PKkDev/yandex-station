@@ -1,5 +1,6 @@
 package com.example.ya.backend.station;
 
+import com.example.ya.backend.services.quasar.QuasarApi;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.boot.context.config.ConfigDataEnvironmentPostProcessor;

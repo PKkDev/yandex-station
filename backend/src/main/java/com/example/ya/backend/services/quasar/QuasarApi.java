@@ -1,7 +1,7 @@
-package com.example.ya.backend.station;
+package com.example.ya.backend.services.quasar;
 
-import com.example.ya.backend.station.dto.DeviceDto;
-import com.example.ya.backend.station.dto.Devices;
+import com.example.ya.backend.services.quasar.dto.DeviceDto;
+import com.example.ya.backend.services.quasar.dto.Devices;
 import org.springframework.web.client.RestClient;
 import tools.jackson.databind.JsonNode;
 
@@ -18,9 +18,7 @@ public final class QuasarApi {
         this.http = http;
     }
 
-    /**
-     * Список подключенных устройств
-     */
+    /// Список подключенных устройств
     public DeviceDto deviceList() {
         return http.get()
                 .uri("/glagol/device_list")
@@ -28,6 +26,7 @@ public final class QuasarApi {
                 .requiredBody(DeviceDto.class);
     }
 
+    /// Станция среди списка подключенных устройств
     public Devices getStationDevice() throws Exception {
         var devices = this.deviceList();
 
@@ -43,9 +42,7 @@ public final class QuasarApi {
         return search.get();
     }
 
-    /**
-     * Короткоживущий токен для локального WebSocket.
-     */
+    /// Короткоживущий токен для локального WebSocket
     public String glagolToken(String deviceId, String platform) {
         // Яндекс ограничивает частоту запросов (HTTP 429), поэтому токен кэшируем на 10 минут
         Path cache = Path.of(".glagol-token");
@@ -73,6 +70,7 @@ public final class QuasarApi {
         return fresh;
     }
 
+    /// Запрос короткоживущего токена для локального WebSocket
     private String requestGlagolToken(String deviceId, String platform) {
         var token = http.get()
                 .uri("/glagol/token?device_id={deviceId}&platform={platform}", deviceId, platform)

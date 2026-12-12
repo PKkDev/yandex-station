@@ -1,4 +1,4 @@
-package com.example.ya.backend.station;
+package com.example.ya.backend.services.quasar;
 
 import java.net.URI;
 

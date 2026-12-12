@@ -1,6 +1,6 @@
 package com.example.ya.backend;
 
-import com.example.ya.backend.station.QuasarApi;
+import com.example.ya.backend.services.quasar.QuasarApi;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

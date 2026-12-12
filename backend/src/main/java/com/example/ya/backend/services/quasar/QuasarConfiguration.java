@@ -1,4 +1,4 @@
-package com.example.ya.backend.station;
+package com.example.ya.backend.services.quasar;
 
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
