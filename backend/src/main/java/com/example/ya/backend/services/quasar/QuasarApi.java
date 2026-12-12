@@ -27,7 +27,7 @@ public final class QuasarApi {
     }
 
     /// Станция среди списка подключенных устройств
-    public Devices getStationDevice() throws Exception {
+    public Devices getStationDevice() {
         var devices = this.deviceList();
 
         var search = devices
@@ -37,7 +37,7 @@ public final class QuasarApi {
                 .findFirst();
 
         if (search.isEmpty())
-            throw new Exception("'Яндекс Станция' не найден среди устройств");
+            throw new RuntimeException("'Яндекс Станция' не найден среди устройств");
 
         return search.get();
     }

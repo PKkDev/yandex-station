@@ -11,3 +11,4 @@ springdoc:
 
 quasar:
   base-url: https://quasar.yandex.net
+  oauth-token: "TOKEN"
