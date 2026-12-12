@@ -5,6 +5,7 @@ appsettings.json
 .env.*
 !.env.example
 !.env.*.example
+/backend/config/application-dev.yaml
 
 # Gradle, Node.js, and build output
 .gradle/

@@ -1,13 +1,18 @@
 package com.example.ya.backend;
 
+import com.example.ya.backend.station.QuasarApi;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SpringBootTest
 class BackendApplicationTests {
 
 	@Test
-	void contextLoads() {
+	void contextLoads(@Autowired QuasarApi quasarApi) {
+		assertNotNull(quasarApi);
 	}
 
 }

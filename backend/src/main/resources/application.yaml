@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: backend
+
+server:
+  port: 8081
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+quasar:
+  base-url: https://quasar.yandex.net
