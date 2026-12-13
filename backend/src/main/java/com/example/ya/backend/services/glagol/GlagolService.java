@@ -26,7 +26,7 @@ public final class GlagolService {
 
         var station = quasarApi.getStationDevice();
 
-        URI ip = URI.create(station.networkInfo().ipAddresses().getFirst());
+        URI ip = URI.create("wss://" + station.networkInfo().ipAddresses().getFirst()+ ":1961xxx");
         String token = quasarApi.glagolToken(station.id(), station.platform());
         String certificate = station.glagol().security().serverCertificate();
 
