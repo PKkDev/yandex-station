@@ -1,34 +1,44 @@
 import { useState } from "react";
+import { executeCommand } from "../api/station-api";
+import type { CommandProps } from "../models/ya-command";
+import CommandForm from "./command-form";
 import styles from "./command-form.module.scss";
 
-function ArgumentCommand({ commandKey }: { commandKey: string }) {
-  const [sayText, setSayText] = useState("Привет, привет");
+const fields = {
+  say: { label: "Текст для озвучивания", initial: "Привет, привет" },
+  cmd: { label: "Фраза для Алисы", initial: "" },
+  volume: { label: "Громкость, %", initial: "50" },
+};
 
-  function onUpdateSayText(text: string) {
-    setSayText(text);
-  }
+function ArgumentCommand({ commandKey }: CommandProps) {
+  const isVolume = commandKey === "volume";
+  const field = isVolume
+    ? fields.volume
+    : commandKey === "cmd"
+      ? fields.cmd
+      : fields.say;
+  const [value, setValue] = useState(field.initial);
 
-  function onSendCommand() {
-    console.log(`command: ${commandKey}, text: ${sayText}`);
+  function send() {
+    const argument = isVolume ? String(Number(value) / 100) : value;
+    return executeCommand(commandKey, argument);
   }
 
   return (
-    <div className={styles.form}>
+    <CommandForm execute={send} canSubmit={value.trim().length > 0}>
       <label className={styles.field}>
-        <span>
-          {commandKey === "say" ? "Текст для озвучивания" : "Фраза для Алисы"}
-        </span>
+        <span>{field.label}</span>
         <input
           className={styles.input}
-          value={sayText}
-          type="text"
-          onChange={(e) => onUpdateSayText(e.target.value)}
+          value={value}
+          type={isVolume ? "number" : "text"}
+          min={isVolume ? 0 : undefined}
+          max={isVolume ? 100 : undefined}
+          required
+          onChange={(event) => setValue(event.currentTarget.value)}
         />
       </label>
-      <button className={styles.button} type="button" onClick={onSendCommand}>
-        Отправить
-      </button>
-    </div>
+    </CommandForm>
   );
 }
 

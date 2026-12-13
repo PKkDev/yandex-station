@@ -5,14 +5,11 @@ import SimpleCommand from "./components/simple-command";
 import type { YaCommand } from "./models/ya-command";
 
 function App() {
-  console.log("Render App");
-
-  // prettier-ignore
   const commands: YaCommand[] = [
     { title: "Устройства", key: "devices", component: SimpleCommand },
     { title: "Повтори", key: "say", component: ArgumentCommand },
     { title: "Команда", key: "cmd", component: ArgumentCommand },
-    { title: "Громкость", key: "volume", component: SimpleCommand },
+    { title: "Громкость", key: "volume", component: ArgumentCommand },
     { title: "Запуск", key: "play", component: SimpleCommand },
     { title: "Стоп", key: "stop", component: SimpleCommand },
     { title: "Дальше", key: "next", component: SimpleCommand },
@@ -20,13 +17,9 @@ function App() {
     { title: "Статус", key: "status", component: SimpleCommand },
   ];
 
-  const [commandKey, setCommandKey] = useState<string | undefined>("say");
-
-  const ViewComponent = commands.find((x) => x.key == commandKey)?.component;
-
-  function onSetCommandKey(key: string): void {
-    setCommandKey(key);
-  }
+  const [commandKey, setCommandKey] = useState("say");
+  const selected = commands.find((command) => command.key === commandKey);
+  const ViewComponent = selected?.component;
 
   return (
     <main className={styles.page}>
@@ -39,8 +32,7 @@ function App() {
             id="station-command"
             className={styles.select}
             value={commandKey}
-            onChange={(event) => onSetCommandKey(event.currentTarget.value)}
-          >
+            onChange={(event) => setCommandKey(event.currentTarget.value)}>
             {commands.map((command) => (
               <option value={command.key} key={command.key}>
                 {command.title}
@@ -49,8 +41,8 @@ function App() {
           </select>
         </div>
 
-        {!!commandKey && !!ViewComponent && (
-          <ViewComponent key={commandKey} commandKey={commandKey} />
+        {selected && ViewComponent && (
+          <ViewComponent key={selected.key} commandKey={selected.key} />
         )}
       </div>
     </main>

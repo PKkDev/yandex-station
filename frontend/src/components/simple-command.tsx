@@ -1,16 +1,15 @@
-import styles from "./command-form.module.scss";
+import { executeCommand } from "../api/station-api";
+import type { CommandProps } from "../models/ya-command";
+import CommandForm from "./command-form";
 
-function SimpleCommand({ commandKey }: { commandKey: string }) {
-  function onSendCommand() {
-    console.log(`command: ${commandKey}`);
-  }
-
+function SimpleCommand({ commandKey }: CommandProps) {
   return (
-    <div className={styles.form}>
-      <button className={styles.button} type="button" onClick={onSendCommand}>
-        Отправить
-      </button>
-    </div>
+    <CommandForm
+      execute={() => executeCommand(commandKey)}
+      submitLabel={
+        commandKey === "devices" ? "Показать устройства" : "Отправить"
+      }
+    />
   );
 }
 

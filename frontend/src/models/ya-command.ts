@@ -1,7 +1,22 @@
 import type { ComponentType } from "react";
 
+export type CommandKey =
+  | "devices"
+  | "say"
+  | "cmd"
+  | "volume"
+  | "play"
+  | "stop"
+  | "next"
+  | "prev"
+  | "status";
+
+export interface CommandProps {
+  commandKey: CommandKey;
+}
+
 export interface YaCommand {
-  key: string;
+  key: CommandKey;
   title: string;
-  component: ComponentType<{ commandKey: string }> | null;
+  component: ComponentType<CommandProps> | null;
 }
